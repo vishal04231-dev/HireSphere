@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    @apply bg-surface font-sans text-on-surface;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+  }
+
+  :where(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid theme('colors.primary');
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .job-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: clamp(2rem, 5vw, 4rem);
+    background: linear-gradient(118deg, #102b24 15%, #134a3a 68%, #17694e);
+  }
+
+  .job-hero::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+      radial-gradient(circle at 84% 66%, transparent 0 99px, #b6f3ce29 100px, transparent 102px 151px, #b6f3ce25 152px, transparent 154px 205px, #b6f3ce25 206px, transparent 208px 261px, #b6f3ce20 262px, transparent 264px),
+      radial-gradient(circle at 84% 66%, #66e3a824, transparent 360px);
+    content: '';
+    pointer-events: none;
+  }
+
+  .account-screen {
+    background:
+      radial-gradient(ellipse at 15% 15%, #d7ede0, transparent 50%),
+      radial-gradient(ellipse at 94% 92%, #e1eedd, transparent 45%),
+      theme('colors.surface');
+  }
+
+  .account-screen h1 {
+    font-size: clamp(1.55rem, 4vw, 2rem);
+    line-height: 1.15;
+  }
+
+  .workspace-overview {
+    @apply rounded-2xl p-5 sm:p-7;
+    background: linear-gradient(115deg, #102b24, #165440);
+  }
+
+  .workspace-content h1 {
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .job-hero button:focus-visible {
+    outline-color: #a7f3d0;
+  }
+}
+
+.tabular-nums {
+  font-feature-settings: 'tnum' on, 'cv05' on;
+}
